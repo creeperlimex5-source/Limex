@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limex — Play better.</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#07090d;color:#f5f7fb;font-family:Inter,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% -15%,rgba(88,126,255,.16),transparent 38%),radial-gradient(circle at 100% 55%,rgba(50,190,255,.07),transparent 30%);z-index:-2}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{height:74px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(7,9,13,.72);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.04em}.brand b{width:32px;height:32px;border-radius:9px;background:#f5f7fb;color:#07090d;display:grid;place-items:center}
+nav{display:flex;gap:32px}nav a{font-size:13px;color:#8994a4}nav a:hover{color:#fff}
+.signin{padding:10px 15px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);color:#fff;border-radius:9px;font-size:12px;cursor:pointer}.signin span{color:#91afff;margin-left:7px}
+.hero{min-height:790px;max-width:1350px;margin:auto;padding:110px 6%;display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:99px;color:#9ba5b5;font-size:11px}.pill i{width:6px;height:6px;border-radius:50%;background:#6dffad;box-shadow:0 0 14px #6dffad}
+h1{font-size:clamp(82px,10vw,148px);line-height:.8;letter-spacing:-.09em;margin:28px 0;font-weight:750}h1 em{font-style:normal;color:#82a5ff}
+.copy>p{max-width:520px;color:#8b96a6;font-size:16px;line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px}.cta,.secondary{padding:14px 19px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}.cta{background:#f5f7fb;color:#07090d;border:0}.cta span{margin-left:22px}.cta:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(100,140,255,.2)}.secondary{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);color:#eef2f8}.fine{font-size:10px;color:#596576}
+.preview{position:relative}.preview:before{content:"";position:absolute;inset:15% 8%;background:#587fff;filter:blur(100px);opacity:.13}.app{height:480px;position:relative;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(13,17,24,.92);box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden}.top{height:44px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:#7e8999;font-size:11px}.traffic{position:absolute;left:16px;display:flex;gap:5px}.traffic i{width:7px;height:7px;border-radius:50%;background:#394250}.online{position:absolute;right:16px;color:#68eea0;font-size:8px}
+.inside{display:flex;height:436px}.sidebar{width:58px;border-right:1px solid rgba(255,255,255,.07);padding:15px 13px;display:flex;align-items:center;flex-direction:column;gap:10px}.side-logo,.side{width:31px;height:31px;border-radius:8px;display:grid;place-items:center}.side-logo{background:#f5f7fb;color:#07090d;font-weight:800;margin-bottom:20px}.side{color:#566272;font-size:13px}.side.active{background:rgba(255,255,255,.08);color:#fff}
+.dashboard{padding:70px 55px;flex:1}.dashboard label{font-size:9px;letter-spacing:.17em;color:#697587}.dashboard h2{font-size:43px;letter-spacing:-.06em;margin:9px 0}.dashboard>p{font-size:12px;color:#687486}.world{margin-top:35px;padding:19px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:11px;display:flex;justify-content:space-between;align-items:center}.world small,.world span{display:block;color:#687587;font-size:8px}.world strong{display:block;font-size:13px;margin:7px 0}.world b{color:#91adff;font-size:19px}.play{margin-top:14px;width:100%;padding:13px;border:0;border-radius:9px;background:#f5f7fb;color:#07090d;font-weight:700;cursor:pointer}.play span{float:right}
+.statement{padding:145px 6%;border-block:1px solid rgba(255,255,255,.07);text-align:center}.statement p,.eyebrow{font-size:10px;letter-spacing:.2em;color:#687587;font-weight:700}.statement h2{font-size:clamp(43px,6vw,78px);line-height:1;letter-spacing:-.07em;margin:22px 0}.statement h2 span,.heading h2 span,.download h2 span{color:#7f98cf}
+.features{max-width:1200px;margin:auto;padding:135px 6%}.heading{display:grid;grid-template-columns:1fr .65fr;gap:70px;align-items:end}.heading h2,.download h2{font-size:78px;line-height:.88;letter-spacing:-.07em;margin:18px 0 0}.heading p,.download p{color:#8994a4;font-size:14px;line-height:1.8}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:55px}.card{min-height:255px;padding:28px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:rgba(255,255,255,.025);transition:.25s}.card:hover{transform:translateY(-5px);background:rgba(255,255,255,.04)}.num{float:right;color:#414b59;font-size:10px}.icon{font-size:25px;color:#a6bcff;margin:34px 0 55px}.card h3{font-size:20px;margin:0 0 8px}.card p{color:#737f90;font-size:12px;line-height:1.7;margin:0}
+.download{padding:0 6% 130px}.download-inner{max-width:1200px;margin:auto;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:65px;background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(88,130,255,.07));display:flex;justify-content:space-between;align-items:center;gap:40px}.disabled{opacity:.45;cursor:not-allowed}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:30px 6%;display:flex;justify-content:space-between;align-items:center;color:#566172;font-size:10px}
+@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:75px}.heading{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.download-inner{display:block;padding:42px}.download-inner .cta{margin-top:25px}.app{height:440px}.dashboard{padding:55px 30px}footer{gap:20px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home"><b>L</b><span>limex</span></a>
+<nav><a href="#features">Features</a><a href="#download">Download</a></nav>
+<button class="signin" onclick="login()">Sign in <span>↗</span></button>
+</header>
+
+<section class="hero" id="home">
+<div class="copy">
+<div class="pill"><i></i> Minecraft client</div>
+<h1>Play<br><em>better.</em></h1>
+<p>Limex is a clean, fast and customizable Minecraft client. No clutter. Just your game, your mods and your way to play.</p>
+<div class="actions"><a class="cta" href="#download">Download Limex <span>→</span></a><button class="secondary" onclick="login()">Sign in with Microsoft</button></div>
+<div class="fine">Fabric 1.21.11&nbsp; · &nbsp;Windows&nbsp; · &nbsp;In development</div>
+</div>
+<div class="preview">
+<div class="app">
+<div class="top"><span class="traffic"><i></i><i></i><i></i></span>Limex<span class="online">●</span></div>
+<div class="inside">
+<div class="sidebar"><div class="side-logo">L</div><div class="side active">⌂</div><div class="side">◫</div><div class="side">⚙</div></div>
+<div class="dashboard"><label>WELCOME BACK</label><h2>Ready to play.</h2><p>Your Minecraft setup, exactly how you left it.</p>
+<div class="world"><div><small>LAST PLAYED</small><strong>Survival World</strong><span>1.21.11 · Fabric</span></div><b>→</b></div>
+<button class="play">Play <span>→</span></button>
+</div></div></div></div>
+</section>
+
+<section class="statement"><p>MADE TO STAY OUT OF YOUR WAY.</p><h2>Fast where it matters.<br><span>Beautiful where you see it.</span></h2></section>
+
+<section class="features" id="features">
+<div class="eyebrow">FEATURES</div>
+<div class="heading"><h2>Everything.<br><span>Nothing extra.</span></h2><p>Limex focuses on a smooth launcher, useful customization and the Minecraft experience instead of filling your screen with noise.</p></div>
+<div class="cards">
+<article class="card"><div class="num">01</div><div class="icon">⌁</div><h3>Performance</h3><p>An optimization-first setup designed to get you playing quickly and keep things smooth.</p></article>
+<article class="card"><div class="num">02</div><div class="icon">◈</div><h3>Your mods</h3><p>Built around Fabric so your favorite setup can stay yours.</p></article>
+<article class="card"><div class="num">03</div><div class="icon">○</div><h3>Clean interface</h3><p>A modern launcher with the controls you need and nothing fighting for attention.</p></article>
+</div>
+</section>
+
+<section class="download" id="download"><div class="download-inner"><div><div class="eyebrow">DOWNLOAD</div><h2>Limex is<br><span>coming soon.</span></h2><p>The Windows launcher is still being developed. This button will become the real download when the build is ready.</p></div><button class="cta disabled" disabled>Coming soon <span>→</span></button></div></section>
+
+<footer><a class="brand" href="#home"><b>L</b><span>limex</span></a><span>© 2026 Limex Client</span></footer>
+<script>function login(){alert("Microsoft login will be connected to the Limex authentication flow next.");}</script>
+</body>
+</html>
